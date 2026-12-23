@@ -1,0 +1,34 @@
+{
+  "info": {
+    "name": "Campus Equipment Lending Lab 02",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create profile",
+      "request": {
+        "method": "POST",
+        "header": [{"key":"Content-Type","value":"application/json"}],
+        "url": "http://localhost:8080/api/profiles",
+        "body": {"mode":"raw","raw":"{\"deskName\":\"Media Lab Lending Desk\",\"contactEmail\":\"media-desk@example.test\",\"equipmentSummary\":\"Camera and audio equipment\",\"supportedCategories\":[\"media\"]}"}
+      }
+    },
+    {"name":"List profiles","request":{"method":"GET","url":"http://localhost:8080/api/profiles"}},
+    {"name":"Search profiles","request":{"method":"GET","url":"http://localhost:8080/api/profiles/search?tag=MeDiA"}},
+    {
+      "name":"Create listing",
+      "request":{
+        "method":"POST",
+        "header":[{"key":"Content-Type","value":"application/json"}],
+        "url":"http://localhost:8080/api/listings",
+        "body":{"mode":"raw","raw":"{\"assetName\":\"Camera CAM-014\",\"description\":\"Mirrorless camera kit with battery and bag\",\"equipmentCategories\":[\"camera\"],\"ownerId\":1}"}
+      }
+    },
+    {"name":"List listings","request":{"method":"GET","url":"http://localhost:8080/api/listings"}},
+    {"name":"Search listings","request":{"method":"GET","url":"http://localhost:8080/api/listings/search?tag=CaMeRa"}},
+    {"name":"Listings by owner","request":{"method":"GET","url":"http://localhost:8080/api/listings/by-owner/1"}},
+    {"name":"Patch profile","request":{"method":"PATCH","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://localhost:8080/api/profiles/1","body":{"mode":"raw","raw":"{\"deskName\":\"Main Media Desk\"}"}}},
+    {"name":"Patch listing","request":{"method":"PATCH","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://localhost:8080/api/listings/1","body":{"mode":"raw","raw":"{\"description\":\"Updated camera kit description\"}"}}},
+    {"name":"Unknown owner","request":{"method":"GET","url":"http://localhost:8080/api/listings/by-owner/9999"}}
+  ]
+}
